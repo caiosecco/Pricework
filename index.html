@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRICEWORK — Terminal de consulta de preços para o varejo</title>
+<meta name="description" content="Terminal de consulta de preços com painel web: o cliente aproxima o código de barras e vê o preço; a loja atualiza tudo em um só lugar.">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#topo">PRICE<b>WORK</b></a>
+    <nav aria-label="Seções">
+      <a href="#simulador">Terminal</a>
+      <a href="#integracao">Integração</a>
+      <a href="#painel">Painel</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#caixa">Na caixa</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="setup.html">Instalação</a>
+    </nav>
+    <a class="btn" href="#simulador">Experimentar</a>
+  </div>
+</header>
+
+<main id="topo">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Terminal de consulta de preços para o varejo</p>
+      <h1>Seu cliente aproxima o produto e <mark>vê o preço na hora</mark>.</h1>
+      <p class="lead">O PRICEWORK reúne o terminal de autoatendimento e um painel web em português para a loja manter preços, acompanhar consultas e cuidar dos aparelhos em um só lugar.</p>
+      <div class="actions">
+        <a class="btn" href="#simulador">Experimentar o terminal</a>
+        <a class="btn ghost" href="#integracao">Ver integrações</a>
+      </div>
+      <ul class="checks">
+        <li>Wi-Fi</li><li>Funciona na rede da loja</li><li>Fácil de instalar no Windows</li><li>Painel em português</li>
+      </ul>
+    </div>
+    <div class="hero-device"><img src="img/produto/terminal.webp" alt="Ilustração do terminal PRICEWORK, com tela, luz indicadora, leitor de código de barras e faixa de iluminação"></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Como funciona</p>
+    <h2>Do cadastro à prateleira em três passos</h2>
+    <ol class="flow">
+      <li><h3>A loja atualiza os preços</h3><p>Cadastre no painel ou importe de planilhas, do sistema da loja ou do Bling.</p></li>
+      <li><h3>O cliente aproxima o código</h3><p>O terminal lê o código de barras e busca o preço pelo Wi-Fi da loja.</p></li>
+      <li><h3>O preço aparece na tela</h3><p>Nome, preço e unidade em letras grandes. A consulta ainda entra nas estatísticas da loja.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sim" id="simulador">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">O terminal</p>
+      <h2>Teste como o cliente vê</h2>
+      <p class="lead">Escolha um produto para simular a leitura. As cores da tela de preço e da iluminação são definidas pela loja no painel.</p>
+      <div class="controls">
+        <h3>Simular leitura</h3>
+        <div class="chips" id="scan">
+          <button type="button" data-name="Café Torrado e Moído - 500g" data-price="15,80">Café 500g</button>
+          <button type="button" data-name="Arroz Branco Tipo 1 - 5kg" data-price="23,90">Arroz 5kg</button>
+          <button type="button" data-name="Leite Integral UHT - 1L" data-price="5,29">Leite 1L</button>
+          <button type="button" data-view="notfound">Código não cadastrado</button>
+          <button type="button" data-view="offline">Sem conexão</button>
+        </div>
+        <h3>Cor do fundo do produto</h3>
+        <div class="chips" id="colors">
+          <button type="button" data-color="#ffff00" aria-pressed="true">Amarelo (padrão)</button>
+          <button type="button" data-color="#ffffff" aria-pressed="false">Branco</button>
+          <button type="button" data-color="#b9f6ca" aria-pressed="false">Verde claro</button>
+          <button type="button" data-color="#bbdefb" aria-pressed="false">Azul claro</button>
+        </div>
+      </div>
+      <small>Simulação ilustrativa das telas do aparelho.</small>
+    </div>
+    <div class="device">
+      <div class="screen" aria-live="polite">
+        <div data-screen="idle"><span>Aproxime o código</span><span class="rule"></span><span class="bars"></span></div>
+        <div data-screen="loading" hidden><b>Consultando...</b><span>Aguarde</span></div>
+        <div data-screen="price" class="price-view" hidden>
+          <div class="p-top"><span class="p-name"></span><span class="p-meta"><span>R$</span><span>un</span></span></div>
+          <span class="p-value"></span>
+        </div>
+        <div data-screen="notfound" hidden><span class="alert">!</span><span>Produto não encontrado</span><span class="rule" style="background:#f00"></span><span>Já avisamos a gerência<br>para correção. Obrigado</span></div>
+        <div data-screen="offline" hidden><span class="alert" style="background:#2196f3">!</span><span>Estamos sem conexão</span><span class="rule"></span><span>Tentando reconectar<br>automaticamente.</span></div>
+      </div>
+      <div class="lamp" id="lamp" title="Luz indicadora"></div>
+    </div>
+  </div>
+</section>
+
+<section class="integra" id="integracao">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Importação de dados e integração</p>
+      <h2>Seus preços já estão em algum sistema. <span>Traga todos de uma vez.</span></h2>
+      <p class="lead">Planilha, sistema de vendas ou Bling: o PRICEWORK busca os produtos onde eles estão, sem redigitar item por item.</p>
+    </div>
+
+    <div class="hub">
+      <ul class="sources" aria-label="Origens dos dados">
+        <li><b>Planilhas</b><span>Excel ou CSV</span></li>
+        <li><b>Sistema da loja</b><span>Direto do banco de dados do seu programa</span></li>
+        <li><b>Bling ERP</b><span>Seus produtos ativos no Bling</span></li>
+      </ul>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="core"><b>PRICE<i>WORK</i></b><span>Catálogo único, atualizado pelo código de barras</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="dest"><b>Terminais</b><span>O novo preço aparece na próxima consulta</span></div>
+    </div>
+
+    <ul class="numbers">
+      <li><b>3</b>formas de trazer seus produtos</li>
+      <li><b>50 mil</b>produtos por vez, de planilha ou do sistema</li>
+      <li><b>1 clique</b>para repetir uma importação salva</li>
+    </ul>
+
+    <div class="tabs" role="tablist" aria-label="Formas de importação">
+      <button type="button" role="tab" id="tab-file" aria-controls="pane-file" aria-selected="true">Planilhas</button>
+      <button type="button" role="tab" id="tab-db" aria-controls="pane-db" aria-selected="false">Sistema da loja</button>
+      <button type="button" role="tab" id="tab-bling" aria-controls="pane-bling" aria-selected="false">Bling ERP</button>
+    </div>
+
+    <div class="pane" role="tabpanel" id="pane-file" aria-labelledby="tab-file">
+      <div>
+        <h3>Importação sem adivinhação</h3>
+        <ul>
+          <li>Indique onde estão o código, o nome, o preço e a unidade</li>
+          <li>Veja como vai ficar antes de confirmar</li>
+          <li>Preços no formato brasileiro, como 1.234,56, são reconhecidos</li>
+          <li>Aceita planilhas Excel e CSV de até 10 MB</li>
+        </ul>
+      </div>
+      <figure><button type="button" class="shot"><img loading="lazy" src="img/painel/importar-planilha.webp" alt="Janela de mapeamento das colunas do arquivo com prévia dos produtos"></button></figure>
+    </div>
+
+    <div class="pane" role="tabpanel" id="pane-db" aria-labelledby="tab-db" hidden>
+      <div>
+        <h3>Direto do sistema da loja</h3>
+        <ul>
+          <li>Funciona com SQLite, MySQL, PostgreSQL, Firebird e SQL Server</li>
+          <li>A primeira configuração pede dados que o suporte do seu sistema pode informar</li>
+          <li>Confira os produtos antes de importar</li>
+          <li>O PRICEWORK só consulta os dados; peça um acesso apenas de leitura</li>
+          <li>Salve a configuração e atualize os preços quando quiser</li>
+        </ul>
+      </div>
+      <figure><button type="button" class="shot"><img loading="lazy" src="img/painel/importar-sistema.webp" alt="Formulário para conectar o sistema da loja"></button></figure>
+    </div>
+
+    <div class="pane" role="tabpanel" id="pane-bling" aria-labelledby="tab-bling" hidden>
+      <div>
+        <h3>Integração com o Bling ERP</h3>
+        <ul>
+          <li>Conecte sua conta uma vez e o acesso se mantém</li>
+          <li>Use o código de barras ou o código interno do produto</li>
+          <li>Acompanhe o andamento na tela</li>
+          <li>Itens sem código ficam de fora. Listas grandes podem levar alguns minutos</li>
+        </ul>
+      </div>
+      <figure><button type="button" class="shot"><img loading="lazy" src="img/painel/integracao-bling.webp" alt="Tela de configuração da integração com o Bling ERP"></button></figure>
+    </div>
+
+    <p class="note">Os preços são atualizados quando você pede a importação; ela não acontece sozinha. Produtos que saírem da sua lista continuam cadastrados.</p>
+
+    <div class="api">
+      <h3>Usa outro sistema? Ele também pode consultar os preços</h3>
+      <p>Seu fornecedor de software pode ligar outros programas da loja ao PRICEWORK.</p>
+    </div>
+  </div>
+</section>
+
+<section id="painel">
+  <div class="wrap">
+    <p class="eyebrow">Painel web</p>
+    <h2>A loja inteira em uma tela do navegador</h2>
+    <p class="lead">Estas são capturas reais do painel PRICEWORK, preenchido com dados de demonstração. Clique em qualquer imagem para ampliar.</p>
+
+    <div class="feature">
+      <div class="copy">
+        <h3>Saiba o que o cliente procura</h3>
+        <ul>
+          <li>Total de produtos cadastrados e de consultas realizadas</li>
+          <li>Ranking dos 10 produtos mais consultados nos últimos 7 dias</li>
+          <li>Aviso sempre visível de que o sistema está funcionando</li>
+        </ul>
+      </div>
+      <figure><button type="button" class="shot"><img loading="lazy" src="img/painel/visao-geral.webp" alt="Visão geral do painel com indicadores e ranking de produtos mais consultados"></button></figure>
+    </div>
+
+    <div class="feature">
+      <div class="copy">
+        <h3>Descubra falhas de cadastro antes da reclamação</h3>
+        <ul>
+          <li>Todo código lido e não cadastrado é registrado</li>
+          <li>Veja quantas vezes foi consultado e quando</li>
+          <li><b>Cadastrar</b> já abre o formulário com o código preenchido; <b>Dispensar</b> limpa leituras indevidas</li>
+        </ul>
+      </div>
+      <figure><button type="button" class="shot"><img loading="lazy" src="img/painel/nao-encontrados.webp" alt="Lista de produtos não encontrados com botões Cadastrar e Dispensar"></button></figure>
+    </div>
+
+    <div class="feature">
+      <div class="copy">
+        <h3>Preço alterado, preço atualizado</h3>
+        <ul>
+          <li>Cadastro, edição, busca por nome ou código e exclusão</li>
+          <li>A alteração vale já na próxima consulta do terminal</li>
+          <li>Cada item mostra quando foi atualizado pela última vez</li>
+        </ul>
+      </div>
+      <figure><button type="button" class="shot"><img loading="lazy" src="img/painel/produtos.webp" alt="Lista de produtos com código de barras, preço e data de atualização"></button></figure>
+    </div>
+
+    <div class="feature">
+      <div class="copy">
+        <h3>Todos os terminais sob controle</h3>
+        <ul>
+          <li>Os aparelhos aparecem sozinhos na lista</li>
+          <li>Destaque para quem está há mais de 5 minutos sem comunicação</li>
+          <li>Veja o nome de cada aparelho e quando respondeu pela última vez</li>
+        </ul>
+      </div>
+      <figure><button type="button" class="shot"><img loading="lazy" src="img/painel/terminais.webp" alt="Lista de terminais conectados com situação e última comunicação"></button></figure>
+    </div>
+
+    <div class="feature">
+      <div class="copy">
+        <h3>Ajuste uma vez, vale para os terminais</h3>
+        <ul>
+          <li>Horário da loja: a tela e a iluminação apagam fora do expediente</li>
+          <li>Iluminação em branco, azul, verde, amarelo, vermelho ou arco-íris</li>
+          <li>Cores da tela de preço com a identidade da loja</li>
+          <li>Relógio sempre certo e atualizações sem mexer nos aparelhos</li>
+        </ul>
+      </div>
+      <figure><button type="button" class="shot"><img loading="lazy" src="img/painel/configuracoes.webp" alt="Configurações de horário, cor da luz, cores da tela e atualização do terminal"></button></figure>
+    </div>
+
+    <div class="gallery">
+      <figure><button type="button" class="shot"><img loading="lazy" src="img/painel/tutorial.webp" alt="Tutorial passo a passo apresentando as partes do terminal"></button><figcaption>Tutorial guiado para ligar e configurar o primeiro terminal</figcaption></figure>
+      <figure><button type="button" class="shot"><img loading="lazy" src="img/painel/novo-produto.webp" alt="Janela de cadastro de novo produto"></button><figcaption>Cadastro de produto em quatro campos</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="recursos">
+  <div class="wrap">
+    <p class="eyebrow">Feito para a rotina da loja</p>
+    <h2>Menos preocupação no dia a dia</h2>
+    <div class="grid">
+      <article class="card"><span class="tag">Instalação</span><h3>Poucos cliques no Windows</h3><p>É só avançar e concluir. O sistema cria os atalhos e passa a ligar junto com o computador.</p></article>
+      <article class="card"><span class="tag">Configuração</span><h3>Wi-Fi pelo celular</h3><p>Conecte o celular ao terminal, escolha o Wi-Fi da loja e informe o computador onde o PRICEWORK está instalado.</p></article>
+      <article class="card"><span class="tag">Conexão</span><h3>Reconecta sozinho</h3><p>Se o endereço do computador mudar, o terminal o procura na rede da loja e volta a funcionar.</p></article>
+      <article class="card"><span class="tag">Atualização</span><h3>Atualizações sem susto</h3><p>Os terminais se atualizam pelo Wi-Fi. Se algo não der certo, voltam para a versão anterior.</p></article>
+      <article class="card"><span class="tag">Segurança</span><h3>Cópia de segurança diária</h3><p>No Windows, seus dados são copiados todos os dias e as 14 cópias mais recentes ficam guardadas. O painel tem senha.</p></article>
+      <article class="card"><span class="tag">Sinalização</span><h3>Luz que orienta</h3><p>Verde para preço encontrado, vermelho para erro ou não encontrado e azul piscando enquanto conecta.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="caixa">
+  <div class="wrap">
+    <p class="eyebrow">Conteúdo do kit</p>
+    <h2>O que vem na caixa</h2>
+    <div class="switch" role="group" aria-label="Tipo de imagem">
+      <button type="button" data-kit="photo" aria-pressed="true">Foto</button>
+      <button type="button" data-kit="art" aria-pressed="false">Ilustração</button>
+    </div>
+    <figure class="kit-figure">
+      <img id="kit-photo" loading="lazy" src="img/produto/kit-foto.jpg" alt="Foto do kit: terminal, placa de parede, suporte com parafusos, fonte USB, cabo, buchas e parafusos">
+      <img id="kit-art" hidden src="img/produto/kit-ilustracao.jpg" alt="Ilustração do kit: terminal, placa de parede, suporte com parafusos, fonte USB, cabo, buchas e parafusos">
+    </figure>
+    <ul class="kit-list">
+      <li><b>Terminal PRICEWORK</b><span>Leitor de código de barras, tela colorida e luz indicadora</span></li>
+      <li><b>Placa de fixação</b><span>Base com dois rasgos para a montagem</span></li>
+      <li><b>Suporte de encaixe</b><span>Peça com dois pinos e parafusos</span></li>
+      <li><b>Fonte e cabo USB</b><span>Para alimentar o aparelho na tomada</span></li>
+      <li><b>2 buchas com parafusos</b><span>Para fixação na parede</span></li>
+      <li><b>2 parafusos pequenos</b><span>Para a montagem do suporte</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="alt" id="duvidas">
+  <div class="wrap faq">
+    <p class="eyebrow">Dúvidas frequentes</p>
+    <h2>Antes de instalar</h2>
+    <details><summary>O que preciso ter na loja?</summary><p>Um computador onde o PRICEWORK fica instalado, rede Wi-Fi que alcance os terminais e uma tomada em cada ponto de consulta.</p></details>
+    <details><summary>Funciona sem internet?</summary><p>Sim, para consultar preços: basta a rede da loja. Só a integração com o Bling precisa de internet.</p></details>
+    <details><summary>Preciso cadastrar produto por produto?</summary><p>Não. Importe de planilhas, do sistema da loja ou do Bling. Códigos que já existem são atualizados.</p></details>
+    <details><summary>A importação roda sozinha?</summary><p>Não. As importações ficam salvas e você as executa novamente quando quiser atualizar os preços.</p></details>
+    <details><summary>O que acontece se a rede cair?</summary><p>O terminal avisa que está sem conexão e continua tentando reconectar automaticamente.</p></details>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Preço claro para o cliente, controle para a loja</h2>
+    <p>Menos fila no caixa para perguntar preço e mais informação sobre o que as pessoas procuram.</p>
+    <a class="btn" href="setup.html">Como instalar</a>
+  </div>
+</section>
+</main>
+
+<a class="zap" href="https://wa.me/5511971121475?text=Ol%C3%A1!%20Preciso%20de%20suporte%20com%20o%20PRICEWORK." target="_blank" rel="noopener" aria-label="Suporte pelo WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-4.9A8.6 8.6 0 1 1 8 19.3L3 21z"/><path d="M8.8 8.2c.3-.6.9-.7 1.3-.2l1 1.8-.7 1c.7 1.4 1.7 2.4 3.1 3.1l1-.8 1.8.9c.4.3.2 1.2-.4 1.6-1 .8-2.600.5-4.200-.4-1.600-1-2.900-2.400-3.400-3.900-.3-1.100 0-2.300.5-3.100z"/></svg>
+  <span>Suporte no WhatsApp</span>
+</a>
+<footer><div class="wrap">PRICEWORK · Gestão de preços. Imagens do painel com dados fictícios de demonstração.</div></footer>
+
+<dialog id="zoom" aria-label="Imagem ampliada"><img alt=""></dialog>
+
+<script src="js/home.js"></script>
+<script src="js/common.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+/* Estilos usados pelas duas paginas: cores, textos, cabecalho, botoes, imagens ampliaveis, duvidas, rodape e WhatsApp. */
+:root{--violet:#7367f0;--violet-dark:#5a4ed6;--violet-soft:#ebe9fd;--ink:#26232f;--muted:#6a6676;--line:#e4e2ea;--paper:#f7f6fa;--graphite:#3d3f45;--led:#2f8cff;--yellow:#ffff00}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font:17px/1.6 "Public Sans","Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3{line-height:1.12;letter-spacing:-.025em;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,5.4vw,4.1rem)}
+h2{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 1em}
+.lead{font-size:1.18rem;color:var(--muted);max-width:60ch}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--violet);margin-bottom:.8em}
+section{padding:92px 0}
+.alt{background:var(--paper)}
+
+header{position:sticky;top:0;z-index:20;background:#fffffff0;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;height:66px}
+.brand{font-weight:800;font-size:1.35rem;letter-spacing:-.04em;text-decoration:none;margin-right:auto}
+.brand b{color:var(--violet)}
+nav{display:flex;gap:24px;font-size:.94rem;font-weight:600}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--violet)}
+.btn{display:inline-block;padding:13px 24px;border-radius:9px;background:var(--violet);color:#fff;font-weight:700;text-decoration:none;border:2px solid var(--violet)}
+.btn:hover{background:var(--violet-dark);border-color:var(--violet-dark)}
+.btn.ghost{background:transparent;color:var(--violet)}
+.btn.ghost:hover{background:var(--violet-soft)}
+
+figure{margin:0}
+.shot{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 22px 48px -22px #3b337066}
+.shot img{width:100%}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;text-align:center}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin:10px 0 0;max-width:75ch}
+.faq{max-width:820px}
+
+.cta{background:var(--violet);color:#fff;text-align:center}
+.cta p{max-width:56ch;margin-inline:auto;font-size:1.15rem}
+.cta .btn{background:#fff;color:var(--violet-dark);border-color:#fff;margin-top:12px}
+footer{padding:30px 0;font-size:.88rem;color:var(--muted)}
+
+dialog{border:0;padding:0;border-radius:12px;max-width:min(1360px,96vw);max-height:94vh;background:#fff}
+dialog::backdrop{background:#14121ce6}
+dialog img{max-height:94vh;width:auto;cursor:zoom-out}
+:focus-visible{outline:3px solid var(--led);outline-offset:3px}
+
+@media (max-width:900px){
+  nav{display:none}
+  section{padding:64px 0}
+  header .btn{padding:8px 14px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.zap{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:10px;background:#0b7a4b;color:#fff;text-decoration:none;font-weight:700;padding:14px 20px;border-radius:99px;box-shadow:0 10px 26px -8px #0007}
+.zap:hover{background:#09663f}
+.zap:focus-visible{outline:3px solid #ffff00;outline-offset:2px}
+.zap svg{width:26px;height:26px;flex:none}
+footer{padding-bottom:96px}
+@media (max-width:640px){.zap{padding:14px}.zap span{display:none}}
+@media print{.zap{display:none}}

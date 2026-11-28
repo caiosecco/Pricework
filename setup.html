@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRICEWORK — Instalação e primeiros passos</title>
+<meta name="description" content="Baixe o instalador do PRICEWORK e siga o passo a passo para instalar o sistema, montar o terminal e fazer a primeira consulta.">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/setup.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html">PRICE<b>WORK</b></a>
+    <nav aria-label="Seções">
+      <a href="index.html">Produto</a>
+      <a href="#software">Sistema</a>
+      <a href="#conectar">Conexão</a>
+      <a href="#equipamento">Equipamento</a>
+      <a href="#ajuda">Ajuda</a>
+    </nav>
+    <a class="btn" href="#baixar">Baixar</a>
+  </div>
+</header>
+
+<main>
+<section class="intro" id="baixar">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Instalação inicial</p>
+      <h1>Vamos começar?</h1>
+      <p class="lead">Siga as etapas na ordem. Primeiro o sistema no computador, depois o Wi-Fi do aparelho e, por último, a fixação do aparelho.</p>
+    </div>
+    <div class="download">
+      <h3>Instalador para Windows</h3>
+      <a class="btn" href="downloads/Pricework-Setup.exe" download>⬇ Baixar o PRICEWORK</a>
+      <small>Pricework-Setup.exe · versão 1.0.0 · 13,8 MB · Windows de 64 bits</small>
+    </div>
+  </div>
+  <div class="wrap">
+    <ol class="toc">
+      <li><a href="#software">Instalar o sistema</a></li>
+      <li><a href="#conectar">Conectar ao Wi-Fi</a></li>
+      <li><a href="#equipamento">Montar o equipamento</a></li>
+      <li><a href="#teste">Testar e conferir</a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="part">
+  <div class="wrap narrow">
+    <h2>Antes de começar</h2>
+    <ul class="checklist">
+      <li>Computador com Windows, que ficará ligado durante o funcionamento da loja</li>
+      <li>Permissão de administrador nesse computador</li>
+      <li>Nome e senha do Wi-Fi da loja</li>
+      <li>Sinal de Wi-Fi no local do terminal</li>
+      <li>Tomada perto do ponto de consulta</li>
+      <li>Celular para configurar o terminal</li>
+      <li>Furadeira e chave de fenda ou Philips</li>
+      <li>Sua lista de produtos e preços</li>
+    </ul>
+  </div>
+</section>
+
+<section class="part alt" id="software">
+  <div class="wrap narrow">
+    <p class="eyebrow">Etapa 1</p>
+    <h2>Instalar o sistema no computador</h2>
+    <ol class="steps">
+      <li>
+        <h3>Baixe o instalador</h3>
+        <p>Clique em <a href="#baixar">Baixar o PRICEWORK</a>. O arquivo costuma ficar na pasta <b>Downloads</b>.</p>
+      </li>
+      <li>
+        <h3>Abra o arquivo Pricework-Setup.exe</h3>
+        <p>Dê dois cliques e confirme quando o Windows pedir permissão de administrador.</p>
+        <div class="warn">Se aparecer <b>“O Windows protegeu o computador”</b>, confira se o arquivo foi baixado desta página. Depois clique em <b>Mais informações</b> e em <b>Executar assim mesmo</b>.</div>
+      </li>
+      <li>
+        <h3>Siga o assistente até Concluir</h3>
+        <p>O sistema é instalado em <b>C:\Pricework</b>, cria um atalho na área de trabalho e passa a ligar junto com o computador. Na última tela, deixe marcado <b>Abrir o painel do Pricework agora</b>.</p>
+      </li>
+      <li>
+        <h3>Crie a sua senha</h3>
+        <p>No primeiro acesso, feito no próprio computador, o painel pede uma senha com pelo menos 6 caracteres. O usuário é <b>admin</b>. Guarde a senha em local seguro.</p>
+        <figure class="small"><button type="button" class="shot"><img src="img/instalacao/criar-senha.webp" alt="Janela Crie sua senha no primeiro acesso"></button></figure>
+      </li>
+      <li>
+        <h3>Cadastre ou importe os produtos</h3>
+        <p>Use <b>Importação de dados</b> para trazer uma planilha, o sistema da loja ou o Bling. Para poucos itens, clique em <b>Novo produto</b>.</p>
+        <div class="tip">Cadastre pelo menos um produto que você tenha em mãos. Ele será usado no teste.</div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="part" id="conectar">
+  <div class="wrap narrow">
+    <p class="eyebrow">Etapa 2</p>
+    <h2>Conectar o terminal ao Wi-Fi</h2>
+    <p class="lead">O painel tem um tutorial que acompanha esta etapa. Ele abre no primeiro acesso e também pelo botão <b>Tutorial</b>, no topo da tela.</p>
+    <ol class="steps">
+      <li>
+        <h3>Ligue o terminal</h3>
+        <p>Ainda sobre uma mesa, conecte o cabo USB ao terminal e à fonte, e a fonte à tomada. Na primeira vez, a luz pisca em azul e o terminal cria uma rede Wi-Fi própria chamada <b>PriceTerminal-XXXX</b>. Aguarde cerca de 20 segundos.</p>
+        <figure><button type="button" class="shot"><img loading="lazy" src="img/instalacao/tutorial-ligar.webp" alt="Tutorial: ligue o terminal"></button></figure>
+      </li>
+      <li>
+        <h3>Conecte o celular à rede do terminal</h3>
+        <p>Escolha <b>PriceTerminal-XXXX</b>, que não tem senha, e abra no navegador o endereço <b>http://192.168.4.1</b>. Se o celular avisar que a rede está sem internet, continue conectado.</p>
+        <figure><button type="button" class="shot"><img loading="lazy" src="img/instalacao/tutorial-wifi.webp" alt="Tutorial: conecte-se ao Wi-Fi do terminal"></button></figure>
+      </li>
+      <li>
+        <h3>Preencha os dados e salve</h3>
+        <p>Escolha o Wi-Fi da loja e digite a senha. No campo do servidor, informe o número que o <b>tutorial do painel</b> mostra para o seu computador. Os outros campos já vêm preenchidos.</p>
+        <table>
+          <tr><th>Campo</th><th>O que colocar</th></tr>
+          <tr><td>Servidor (IP)</td><td>O número mostrado no tutorial do painel (exemplo: 192.168.0.10)</td></tr>
+          <tr><td>Porta</td><td>8080</td></tr>
+          <tr><td>Caminho da API</td><td>/api/v1/price</td></tr>
+          <tr><td>Timeout HTTP (ms)</td><td>5000</td></tr>
+        </table>
+        <figure><button type="button" class="shot"><img loading="lazy" src="img/instalacao/tutorial-dados.webp" alt="Tutorial: dados para preencher no terminal, com botões Copiar"></button></figure>
+        <div class="tip">Depois de salvar, o terminal testa a ligação com o computador e mostra <b>PRONTO!</b>. A página de configuração fica disponível por cerca de 3 minutos; se ela fechar, desligue e ligue o terminal.</div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="part alt" id="equipamento">
+  <div class="wrap narrow">
+    <p class="eyebrow">Etapa 3</p>
+    <h2>Montar o equipamento</h2>
+    <p class="lead">Confira as peças e escolha onde o terminal vai ficar: na parede ou na prateleira.</p>
+    <figure class="kit"><img src="img/produto/kit-ilustracao.jpg" alt="Peças do kit: terminal, placa de fixação, suporte, fonte, cabo USB, buchas e parafusos"></figure>
+    <p>Terminal, placa de fixação, suporte de encaixe, fonte, cabo USB, 2 buchas com parafusos e 2 parafusos pequenos.</p>
+    <div class="tip">Antes de fixar, confirme que o terminal já foi <a href="#conectar">conectado ao Wi-Fi</a>. A configuração fica salva quando ele é desligado.</div>
+    <h3 class="where">Montagem na parede</h3>
+    <ol class="steps">
+      <li>
+        <h3>Escolha o local</h3>
+        <p>Altura confortável para o cliente, perto de uma tomada e com bom sinal de Wi-Fi. Evite sol direto, umidade e lugares onde carrinhos possam bater.</p>
+      </li>
+      <li>
+        <h3>Marque e fure a parede</h3>
+        <p>Apoie a placa de fixação na parede, nivele e marque os pontos pelos dois rasgos. Fure e coloque as buchas.</p>
+        <div class="warn">Antes de furar, confirme que não há fiação ou encanamento no ponto. As buchas do kit são para parede de alvenaria.</div>
+      </li>
+      <li>
+        <h3>Fixe a placa</h3>
+        <p>Prenda a placa com os dois parafusos maiores. Verifique se ela ficou firme e alinhada.</p>
+      </li>
+      <li>
+        <h3>Prepare o suporte no terminal</h3>
+        <p>Posicione o suporte de encaixe no terminal e prenda com os dois parafusos pequenos, sem apertar demais.</p>
+      </li>
+      <li>
+        <h3>Encaixe o terminal e ligue</h3>
+        <p>Encaixe o conjunto na placa. Conecte o cabo USB ao terminal e à fonte, e a fonte à tomada. Deixe o cabo preso, sem ficar ao alcance de puxões.</p>
+      </li>
+    </ol>
+    <h3 class="where" id="prateleira">Montagem na prateleira</h3>
+    <figure class="drawing"><img src="img/instalacao/montagem-prateleira.jpg" alt="Desenho da traseira do terminal: o suporte inferior, com dois rasgos, é preso por dois parafusos com arruela; o suporte superior fica acima dele"></figure>
+    <ol class="steps">
+      <li>
+        <h3>Conecte o cabo USB no terminal</h3>
+        <p>Faça isso antes de montar e encaixe bem o cabo. Se ele já está no terminal desde a etapa 2, deixe como está.</p>
+        <div class="warn">Depois de montado, o suporte impede colocar ou retirar o cabo.</div>
+      </li>
+      <li>
+        <h3>Prenda o suporte inferior, sem apertar</h3>
+        <p>Na traseira do terminal, posicione o suporte inferior, que é o deslizante, e coloque os dois parafusos com arruela pelos rasgos. Deixe-os frouxos para o suporte poder correr.</p>
+      </li>
+      <li>
+        <h3>Cole o suporte superior na prateleira</h3>
+        <p>Limpe e seque o local, cole o suporte superior na prateleira e pressione bem.</p>
+      </li>
+      <li>
+        <h3>Encaixe o terminal no suporte</h3>
+        <p>Encaixe o aparelho no suporte superior que você colou.</p>
+      </li>
+      <li>
+        <h3>Ajuste a altura e aperte</h3>
+        <p>Deslize o suporte inferior até ele ficar pressionado contra a prateleira. Segure nessa posição e aperte os dois parafusos, sem forçar.</p>
+      </li>
+      <li>
+        <h3>Confira e ligue</h3>
+        <p>Veja se o terminal está firme. Conecte a outra ponta do cabo USB à fonte, e a fonte à tomada.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="part" id="teste">
+  <div class="wrap narrow">
+    <p class="eyebrow">Etapa 4</p>
+    <h2>Testar e conferir</h2>
+    <ul class="checklist">
+      <li>A tela mostra “Aproxime o código”</li>
+      <li>O produto de teste aparece com o preço certo</li>
+      <li>A luz fica verde quando o produto é encontrado</li>
+      <li>O terminal aparece no menu <b>Terminais</b></li>
+      <li>O horário da loja está certo em <b>Configurações</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="part alt" id="ajuda">
+  <div class="wrap faq">
+    <h2>Se algo não funcionar</h2>
+    <details><summary>O painel não abre</summary><p>No computador instalado, abra <b>http://localhost:8080</b>. Se não carregar, use <b>Reiniciar Pricework</b> no menu Iniciar.</p></details>
+    <details><summary>A rede PriceTerminal não aparece</summary><p>Confira a tomada e o cabo e aguarde 20 segundos. Se o terminal já foi configurado antes, ele não cria a rede: faça a <a href="#reset" data-open="reset">restauração de fábrica</a>.</p></details>
+    <details><summary>O terminal diz que está sem conexão</summary><p>Confira se o computador está ligado, na mesma rede do terminal, e se o sinal de Wi-Fi chega ao local. O terminal continua tentando sozinho.</p></details>
+    <details><summary>O produto aparece como não encontrado</summary><p>Cadastre o código no painel. Ele aparece na lista <b>Produtos não encontrados</b>, com o botão <b>Cadastrar</b>.</p></details>
+    <details><summary>Preciso trocar o Wi-Fi</summary><p>Faça a <a href="#reset" data-open="reset">restauração de fábrica</a> e depois repita a etapa 2.</p></details>
+    <details id="reset"><summary>Como restaurar o terminal de fábrica</summary>
+      <p>A restauração apaga o Wi-Fi e os dados do computador gravados no terminal. Os produtos cadastrados no painel não são apagados.</p>
+      <ol>
+        <li>Tire a fonte da tomada e ligue de novo.</li>
+        <li>Em até <b>30 segundos</b>, aproxime o código abaixo do leitor.</li>
+        <li>O terminal reinicia e cria a rede <b>PriceTerminal-XXXX</b>.</li>
+        <li>Configure o terminal outra vez, como na <a href="#conectar">etapa 2</a>.</li>
+      </ol>
+      <figure class="reset-code"><img src="img/instalacao/codigo-restauracao.svg" alt="Código de barras de restauração de fábrica"><figcaption>Código de restauração de fábrica</figcaption></figure>
+      <p>Se o leitor não ler o código na tela, imprima-o. Guarde a cópia longe dos clientes.</p>
+    </details>
+    <details><summary>Como atualizar ou remover o sistema</summary><p>Para atualizar, execute o instalador novo por cima. Para remover, use <b>Desinstalar Pricework</b> no menu Iniciar; o assistente pergunta se os dados devem ser apagados.</p></details>
+  </div>
+</section>
+</main>
+
+<a class="zap" href="https://wa.me/5511971121475?text=Ol%C3%A1!%20Preciso%20de%20suporte%20com%20o%20PRICEWORK." target="_blank" rel="noopener" aria-label="Suporte pelo WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-4.9A8.6 8.6 0 1 1 8 19.3L3 21z"/><path d="M8.8 8.2c.3-.6.9-.7 1.3-.2l1 1.8-.7 1c.7 1.4 1.7 2.4 3.1 3.1l1-.8 1.8.9c.4.3.2 1.2-.4 1.6-1 .8-2.600.5-4.200-.4-1.600-1-2.900-2.400-3.400-3.900-.3-1.100 0-2.300.5-3.100z"/></svg>
+  <span>Suporte no WhatsApp</span>
+</a>
+<footer><div class="wrap">PRICEWORK · Gestão de preços. Telas com endereços de exemplo. <a href="index.html">Voltar à página do produto</a></div></footer>
+
+<dialog id="zoom" aria-label="Imagem ampliada"><img alt=""></dialog>
+
+<script src="js/common.js"></script>
+</body>
+</html>
